@@ -20,6 +20,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"regexp"
 	"strings"
@@ -71,6 +72,7 @@ func (j *JwtVerifier) fetchMetaData(url string) (interface{}, error) {
 
 	ok := resp.StatusCode >= 200 && resp.StatusCode < 300
 	if !ok {
+		_, _ = io.Copy(io.Discard, resp.Body)
 		return nil, fmt.Errorf("request for metadata %q was not HTTP 2xx OK, it was: %d", url, resp.StatusCode)
 	}
 
